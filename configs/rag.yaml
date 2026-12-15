@@ -1,0 +1,27 @@
+# Valeurs initiales du contrat v2.1. Aucune cle API dans ce fichier.
+data_dir: data
+storage_dir: storage
+seed: 42
+embedding_model: intfloat/multilingual-e5-small
+embedding_revision: null  # A fixer apres acquisition du modele
+device: cpu
+top_k: 5
+chunk_size: 256
+chunk_overlap: 32
+retrieval_threshold: null  # Non calibre : ne pas assimiler a zero
+llm_mode: deterministic
+llm_provider: null
+allow_cloud_fallback: false
+gemini_api_key: null
+gemini_model: null
+mistral_api_key: null
+mistral_model: null
+ollama_base_url: http://127.0.0.1:11434
+ollama_model: null
+llama_cpp_base_url: http://127.0.0.1:8080
+llama_cpp_model: null
+llm_timeout_s: 15
+llm_total_timeout_s: 45
+mlflow_tracking_uri: http://127.0.0.1:5000
+trace_enabled: true
+database_url: sqlite:///storage/app.db
