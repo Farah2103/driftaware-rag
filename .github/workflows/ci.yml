@@ -26,16 +26,16 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install dependencies
-        run: |
-          python -m pip install numpy PyYAML python-dotenv 'pydantic>=2,<3' pytest
+      - name: Install lightweight unit-test dependencies
+        run: python -m pip install numpy faiss-cpu PyYAML python-dotenv 'pydantic>=2,<3' pytest
 
       - name: Check Python syntax
         run: python -m compileall -q src tests
 
-      - name: Run RAG unit tests
-        shell: bash
-        run: |
-          config_test=tests/test_config.py
-          if [[ ! -f "$config_test" ]]; then config_test=tests/test_rag.py; fi
-          python -m pytest -q "$config_test" tests/test_ingestion.py tests/test_chunking.py tests/test_embeddings.py
+- name: Run RAG unit tests
+  shell: bash
+  run: |
+    python -c "import faiss"
+    config_test=tests/test_config.py
+    if [[ ! -f "$config_test" ]]; then config_test=tests/test_rag.py; fi
+    python -m pytest -q "$config_test" tests/test_ingestion.py tests/test_chunking.py tests/test_embeddings.py tests/test_indexer.py
