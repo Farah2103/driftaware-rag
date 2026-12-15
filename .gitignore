@@ -2,15 +2,26 @@
 venv/
 __pycache__/
 *.pyc
-.env
-.ipynb_checkpoints/
 .pytest_cache/
+.ipynb_checkpoints/
+
+.env
+.env.*
+!.env.example
+
 data/raw/*
 data/processed/*
+data/traffic/*
+
 storage/*
 *.db
+*.db-wal
+*.db-shm
+*.sqlite
 *.faiss
+*.joblib
 *.gguf
+mlruns/
+mlartifacts/
 
-# Conserver les dossiers vides
 !.gitkeep
