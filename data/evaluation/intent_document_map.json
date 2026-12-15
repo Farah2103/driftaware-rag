@@ -1,49 +1,97 @@
 {
   "dispute_invoice": [
-    "DOC-003"
+    "DOC-003",
+    "DOC-030"
   ],
-  "invoices": [],
-  "get_compensation": [],
+  "invoices": [
+    "DOC-009"
+  ],
+  "get_compensation": [
+    "DOC-010"
+  ],
   "report_poor_signal_coverage": [
-    "DOC-008"
+    "DOC-008",
+    "DOC-011"
   ],
   "report_problem": [
-    "DOC-008"
+    "DOC-008",
+    "DOC-031"
   ],
   "check_excess_data_charges": [
     "DOC-004"
   ],
-  "check_usage": [],
-  "set_usage_limits": [],
+  "check_usage": [
+    "DOC-012",
+    "DOC-034"
+  ],
+  "set_usage_limits": [
+    "DOC-013",
+    "DOC-034"
+  ],
   "customer_service": [
-    "DOC-006"
+    "DOC-006",
+    "DOC-014"
   ],
   "human_agent": [
-    "DOC-006"
+    "DOC-006",
+    "DOC-014"
   ],
-  "check_mobile_payments": [],
+  "check_mobile_payments": [
+    "DOC-015",
+    "DOC-033"
+  ],
   "payment_methods": [
     "DOC-005"
   ],
   "pay": [
-    "DOC-005"
+    "DOC-005",
+    "DOC-016",
+    "DOC-033"
   ],
-  "schedule_payments": [],
-  "activate_call_management_services": [],
-  "activate_phone": [],
-  "activate_roaming": [],
-  "check_signal_coverage": [],
-  "deactivate_call_management_services": [],
-  "deactivate_phone": [],
+  "schedule_payments": [
+    "DOC-017"
+  ],
+  "activate_call_management_services": [
+    "DOC-018"
+  ],
+  "activate_phone": [
+    "DOC-019"
+  ],
+  "activate_roaming": [
+    "DOC-020"
+  ],
+  "check_signal_coverage": [
+    "DOC-021",
+    "DOC-036"
+  ],
+  "deactivate_call_management_services": [
+    "DOC-022"
+  ],
+  "deactivate_phone": [
+    "DOC-023"
+  ],
   "install_internet": [
-    "DOC-007"
+    "DOC-007",
+    "DOC-029"
   ],
-  "cancel_plan": [],
-  "change_plan": [],
-  "change_provider": [],
-  "check_cancellation_fee": [],
+  "cancel_plan": [
+    "DOC-024"
+  ],
+  "change_plan": [
+    "DOC-025",
+    "DOC-037"
+  ],
+  "change_provider": [
+    "DOC-026"
+  ],
+  "check_cancellation_fee": [
+    "DOC-027"
+  ],
   "sign_up_for_plan": [
     "DOC-001",
-    "DOC-002"
+    "DOC-002",
+    "DOC-028",
+    "DOC-032",
+    "DOC-035"
   ]
 }

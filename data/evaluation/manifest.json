@@ -1,20 +1,26 @@
 {
   "schema_version": 1,
   "split": "validation",
-  "purpose": "pilot",
-  "corpus_version": "v1",
-  "question_count": 10,
-  "answerable_count": 8,
-  "ood_count": 1,
-  "validation_sha256": "bf0b9996f5690238b0f932b8d6dbe441f0117766bc06b0676d3ce4a357f6713b",
-  "intent_document_map_sha256": "4c95d20e47f1ffc83cfe8fcb136a71ffc5badc048979e0590b0882ba00b73871",
+  "purpose": "expanded_pilot_not_final_golden_dataset",
+  "corpus_versions": [
+    "v1",
+    "v2",
+    "v3"
+  ],
+  "question_count": 11,
+  "annotation_count": 33,
+  "answerable_count": 28,
+  "ood_count": 3,
+  "validation_sha256": "2650b181517adfdb982b43778bbb71f609ead2559eddacb2c28438e373ba6026",
+  "intent_document_map_sha256": "e2b771f97b84f5a758b1af7a532563e8771c69114f394884068e6dc9fffc16a6",
+  "intent_document_map_scope": "union_of_candidates_across_snapshots_filter_by_official_snapshot",
   "provenance": {
     "source": "novatel_synthetic",
     "taxonomy_source": "https://huggingface.co/datasets/bitext/Bitext-telco-llm-chatbot-training-dataset",
     "taxonomy_attribution": "Bitext Innovations (2024)",
     "taxonomy_license": "CDLA-Sharing-1.0",
     "taxonomy_accessed_at": "2026-12-15",
-    "creation_method": "Original fictional facts and questions, AI-assisted drafting",
+    "creation_method": "Original fictional business policies and annotations; AI-assisted drafting",
     "bitext_responses_used": false,
     "human_review_status": "pending"
   }

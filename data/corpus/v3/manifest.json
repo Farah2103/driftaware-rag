@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "corpus_version": "v3",
+  "effective_at": "2026-02-09T00:00:00Z",
+  "documents_sha256": "e9c0b55ffc811d501f46acc3ceed2ca4b938614b2cb1af57819fa45fdba05c3a",
+  "document_count": 36,
+  "provenance": {
+    "source": "novatel_synthetic",
+    "taxonomy_source": "https://huggingface.co/datasets/bitext/Bitext-telco-llm-chatbot-training-dataset",
+    "taxonomy_attribution": "Bitext Innovations (2024)",
+    "taxonomy_license": "CDLA-Sharing-1.0",
+    "taxonomy_accessed_at": "2026-12-15",
+    "creation_method": "Original fictional business policies and annotations; AI-assisted drafting",
+    "bitext_responses_used": false,
+    "human_review_status": "pending"
+  }
+}
