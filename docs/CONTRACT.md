@@ -477,7 +477,30 @@ A documentera commandes réelles de bootstrap et ordre (download/split/train/ind
 
 ## 12. Tests, critères d'acceptation et planning
 
-Tests F : `tests/test_farah_data.py`, `test_farah_nlp.py`, `test_farah_drift.py`, `test_farah_alerts.py`, `test_farah_simulation.py`, `test_farah_dashboard_api.py`. Tests A : `tests/test_abdo_embeddings.py`, `test_abdo_rag.py`, `test_abdo_corpus_drift.py`, `test_abdo_metrics.py`, `test_abdo_evaluation.py`, `test_abdo_remediation.py`, `test_abdo_llm.py`, `test_abdo_storage.py`, `test_abdo_tracking.py`, `test_abdo_api.py`, `test_abdo_e2e.py`. A possède `test_abdo_e2e.py`, F valide assertions scientifiques. Fixtures par préfixe; `conftest.py` seulement A avec accord F. `pytest -q` et sélection `pytest -q -k farah` / `-k abdo` (noms de fichiers ou tests correspondants). Tests unitaires déterministes sans clés, réseau ni téléchargement; intégrations réelles marquées `integration` et documentées. Tests de dépendances manquantes, index vide, query invalide, taille k, obsolescence, labels absents, aucun dénominateur, taux limites, mocks pannes/timeouts, fallback volontaire vs subi, isolation campagnes et idempotence. CI Python 3.11, lint léger si retenu, tests unitaires et build Docker si possible. Ne pas masquer les échecs par `try/except` silencieux.
+### Tests et intégration continue
+
+Tests F : `tests/test_data.py`, `test_nlp.py`, `test_drift.py`, `test_alerts.py` ,`test_simulation.py`, `test_dashboard_api.py`.
+
+Tests A : `tests/test_embeddings.py`, `test_rag.py`, `test_corpus_drift.py`, `test_metrics.py`, `test_evaluation.py`, `test_remediation.py`, `test_llm.py`, `test_storage.py`, `test_tracking.py`, `test_api.py`, `test_e2e.py`.
+
+Les fichiers de tests sont nommés selon les fonctionnalités testées.
+Chaque membre reste responsable de ses fichiers de tests.
+
+A possède `test_e2e.py`, F valide les assertions scientifiques.
+Les fixtures sont nommées selon leur rôle fonctionnel.
+Le fichier `conftest.py` est géré par A avec l'accord de F.
+
+Exécution de tous les tests : `pytest -q`.
+Exécution ciblée par fichier : `pytest -q tests/test_rag.py`.
+Sélection par fonctionnalité : `pytest -q -k "drift"`.
+
+Tests unitaires déterministes sans clés API, réseau ni téléchargement ; intégrations réelles marquées `integration` et documentées.
+
+Tests de dépendances manquantes, index vide, query invalide, taille k, obsolescence, labels absents, aucun dénominateur, taux limites, mocks pannes/timeouts, fallback volontaire vs subi, isolation des campagnes et idempotence.
+
+CI Python 3.11, lint léger si retenu, tests unitaires et build Docker si possible.
+
+Ne pas masquer les échecs par des `try/except` silencieux.
 
 Validation finale (sans fixer de scores scientifiques inventés) :
 
