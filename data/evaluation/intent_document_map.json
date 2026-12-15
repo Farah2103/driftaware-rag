@@ -1,0 +1,49 @@
+{
+  "dispute_invoice": [
+    "DOC-003"
+  ],
+  "invoices": [],
+  "get_compensation": [],
+  "report_poor_signal_coverage": [
+    "DOC-008"
+  ],
+  "report_problem": [
+    "DOC-008"
+  ],
+  "check_excess_data_charges": [
+    "DOC-004"
+  ],
+  "check_usage": [],
+  "set_usage_limits": [],
+  "customer_service": [
+    "DOC-006"
+  ],
+  "human_agent": [
+    "DOC-006"
+  ],
+  "check_mobile_payments": [],
+  "payment_methods": [
+    "DOC-005"
+  ],
+  "pay": [
+    "DOC-005"
+  ],
+  "schedule_payments": [],
+  "activate_call_management_services": [],
+  "activate_phone": [],
+  "activate_roaming": [],
+  "check_signal_coverage": [],
+  "deactivate_call_management_services": [],
+  "deactivate_phone": [],
+  "install_internet": [
+    "DOC-007"
+  ],
+  "cancel_plan": [],
+  "change_plan": [],
+  "change_provider": [],
+  "check_cancellation_fee": [],
+  "sign_up_for_plan": [
+    "DOC-001",
+    "DOC-002"
+  ]
+}

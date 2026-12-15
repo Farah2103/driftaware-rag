@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "split": "validation",
+  "purpose": "pilot",
+  "corpus_version": "v1",
+  "question_count": 10,
+  "answerable_count": 8,
+  "ood_count": 1,
+  "validation_sha256": "bf0b9996f5690238b0f932b8d6dbe441f0117766bc06b0676d3ce4a357f6713b",
+  "intent_document_map_sha256": "4c95d20e47f1ffc83cfe8fcb136a71ffc5badc048979e0590b0882ba00b73871",
+  "provenance": {
+    "source": "novatel_synthetic",
+    "taxonomy_source": "https://huggingface.co/datasets/bitext/Bitext-telco-llm-chatbot-training-dataset",
+    "taxonomy_attribution": "Bitext Innovations (2024)",
+    "taxonomy_license": "CDLA-Sharing-1.0",
+    "taxonomy_accessed_at": "2026-12-15",
+    "creation_method": "Original fictional facts and questions, AI-assisted drafting",
+    "bitext_responses_used": false,
+    "human_review_status": "pending"
+  }
+}
