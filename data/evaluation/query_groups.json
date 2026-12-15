@@ -1,0 +1,1392 @@
+{
+  "G-5g-coverage-conditions-01": {
+    "split": "validation",
+    "group_id": "5g-coverage-conditions",
+    "origin": "authored"
+  },
+  "G-5g-coverage-conditions-02": {
+    "split": "validation",
+    "group_id": "5g-coverage-conditions",
+    "origin": "authored"
+  },
+  "G-5g-coverage-conditions-03": {
+    "split": "validation",
+    "group_id": "5g-coverage-conditions",
+    "origin": "authored"
+  },
+  "G-5g-data-01": {
+    "split": "test",
+    "group_id": "5g-data",
+    "origin": "authored"
+  },
+  "G-5g-data-02": {
+    "split": "test",
+    "group_id": "5g-data",
+    "origin": "authored"
+  },
+  "G-5g-data-03": {
+    "split": "test",
+    "group_id": "5g-data",
+    "origin": "authored"
+  },
+  "G-5g-location-01": {
+    "split": "test",
+    "group_id": "5g-location",
+    "origin": "authored"
+  },
+  "G-5g-location-02": {
+    "split": "test",
+    "group_id": "5g-location",
+    "origin": "authored"
+  },
+  "G-5g-location-03": {
+    "split": "test",
+    "group_id": "5g-location",
+    "origin": "authored"
+  },
+  "G-5g-roaming-01": {
+    "split": "validation",
+    "group_id": "5g-roaming",
+    "origin": "authored"
+  },
+  "G-5g-roaming-02": {
+    "split": "validation",
+    "group_id": "5g-roaming",
+    "origin": "authored"
+  },
+  "G-5g-roaming-03": {
+    "split": "validation",
+    "group_id": "5g-roaming",
+    "origin": "authored"
+  },
+  "G-5g-switch-01": {
+    "split": "validation",
+    "group_id": "5g-switch",
+    "origin": "authored"
+  },
+  "G-5g-switch-02": {
+    "split": "validation",
+    "group_id": "5g-switch",
+    "origin": "authored"
+  },
+  "G-5g-switch-03": {
+    "split": "validation",
+    "group_id": "5g-switch",
+    "origin": "authored"
+  },
+  "G-5g-switch-effective-01": {
+    "split": "test",
+    "group_id": "5g-switch-effective",
+    "origin": "authored"
+  },
+  "G-5g-switch-effective-02": {
+    "split": "test",
+    "group_id": "5g-switch-effective",
+    "origin": "authored"
+  },
+  "G-5g-switch-effective-03": {
+    "split": "test",
+    "group_id": "5g-switch-effective",
+    "origin": "authored"
+  },
+  "G-alerts-vs-caps-01": {
+    "split": "test",
+    "group_id": "alerts-vs-caps",
+    "origin": "authored"
+  },
+  "G-alerts-vs-caps-02": {
+    "split": "test",
+    "group_id": "alerts-vs-caps",
+    "origin": "authored"
+  },
+  "G-alerts-vs-caps-03": {
+    "split": "test",
+    "group_id": "alerts-vs-caps",
+    "origin": "authored"
+  },
+  "G-call-enable-01": {
+    "split": "validation",
+    "group_id": "call-enable",
+    "origin": "authored"
+  },
+  "G-call-enable-02": {
+    "split": "validation",
+    "group_id": "call-enable",
+    "origin": "authored"
+  },
+  "G-call-enable-03": {
+    "split": "validation",
+    "group_id": "call-enable",
+    "origin": "authored"
+  },
+  "G-call-forwarding-charge-01": {
+    "split": "test",
+    "group_id": "call-forwarding-charge",
+    "origin": "authored"
+  },
+  "G-call-forwarding-charge-02": {
+    "split": "test",
+    "group_id": "call-forwarding-charge",
+    "origin": "authored"
+  },
+  "G-call-forwarding-charge-03": {
+    "split": "test",
+    "group_id": "call-forwarding-charge",
+    "origin": "authored"
+  },
+  "G-call-waiting-price-01": {
+    "split": "test",
+    "group_id": "call-waiting-price",
+    "origin": "authored"
+  },
+  "G-call-waiting-price-02": {
+    "split": "test",
+    "group_id": "call-waiting-price",
+    "origin": "authored"
+  },
+  "G-call-waiting-price-03": {
+    "split": "test",
+    "group_id": "call-waiting-price",
+    "origin": "authored"
+  },
+  "G-cancel-branch-01": {
+    "split": "validation",
+    "group_id": "cancel-branch",
+    "origin": "authored"
+  },
+  "G-cancel-branch-02": {
+    "split": "validation",
+    "group_id": "cancel-branch",
+    "origin": "authored"
+  },
+  "G-cancel-branch-03": {
+    "split": "validation",
+    "group_id": "cancel-branch",
+    "origin": "authored"
+  },
+  "G-cancel-notice-01": {
+    "split": "test",
+    "group_id": "cancel-notice",
+    "origin": "authored"
+  },
+  "G-cancel-notice-02": {
+    "split": "test",
+    "group_id": "cancel-notice",
+    "origin": "authored"
+  },
+  "G-cancel-notice-03": {
+    "split": "test",
+    "group_id": "cancel-notice",
+    "origin": "authored"
+  },
+  "G-cap-options-01": {
+    "split": "validation",
+    "group_id": "cap-options",
+    "origin": "authored"
+  },
+  "G-cap-options-02": {
+    "split": "validation",
+    "group_id": "cap-options",
+    "origin": "authored"
+  },
+  "G-cap-options-03": {
+    "split": "validation",
+    "group_id": "cap-options",
+    "origin": "authored"
+  },
+  "G-cap-zero-01": {
+    "split": "test",
+    "group_id": "cap-zero",
+    "origin": "authored"
+  },
+  "G-cap-zero-02": {
+    "split": "test",
+    "group_id": "cap-zero",
+    "origin": "authored"
+  },
+  "G-cap-zero-03": {
+    "split": "test",
+    "group_id": "cap-zero",
+    "origin": "authored"
+  },
+  "G-change-plan-effective-01": {
+    "split": "test",
+    "group_id": "change-plan-effective",
+    "origin": "authored"
+  },
+  "G-change-plan-effective-02": {
+    "split": "test",
+    "group_id": "change-plan-effective",
+    "origin": "authored"
+  },
+  "G-change-plan-effective-03": {
+    "split": "test",
+    "group_id": "change-plan-effective",
+    "origin": "authored"
+  },
+  "G-change-plan-where-01": {
+    "split": "validation",
+    "group_id": "change-plan-where",
+    "origin": "authored"
+  },
+  "G-change-plan-where-02": {
+    "split": "validation",
+    "group_id": "change-plan-where",
+    "origin": "authored"
+  },
+  "G-change-plan-where-03": {
+    "split": "validation",
+    "group_id": "change-plan-where",
+    "origin": "authored"
+  },
+  "G-compensation-credit-01": {
+    "split": "test",
+    "group_id": "compensation-credit",
+    "origin": "authored"
+  },
+  "G-compensation-credit-02": {
+    "split": "test",
+    "group_id": "compensation-credit",
+    "origin": "authored"
+  },
+  "G-compensation-credit-03": {
+    "split": "test",
+    "group_id": "compensation-credit",
+    "origin": "authored"
+  },
+  "G-compensation-deadline-01": {
+    "split": "test",
+    "group_id": "compensation-deadline",
+    "origin": "authored"
+  },
+  "G-compensation-deadline-02": {
+    "split": "test",
+    "group_id": "compensation-deadline",
+    "origin": "authored"
+  },
+  "G-compensation-deadline-03": {
+    "split": "test",
+    "group_id": "compensation-deadline",
+    "origin": "authored"
+  },
+  "G-compensation-duration-01": {
+    "split": "validation",
+    "group_id": "compensation-duration",
+    "origin": "authored"
+  },
+  "G-compensation-duration-02": {
+    "split": "validation",
+    "group_id": "compensation-duration",
+    "origin": "authored"
+  },
+  "G-compensation-duration-03": {
+    "split": "validation",
+    "group_id": "compensation-duration",
+    "origin": "authored"
+  },
+  "G-coverage-check-01": {
+    "split": "validation",
+    "group_id": "coverage-check",
+    "origin": "authored"
+  },
+  "G-coverage-check-02": {
+    "split": "validation",
+    "group_id": "coverage-check",
+    "origin": "authored"
+  },
+  "G-coverage-check-03": {
+    "split": "validation",
+    "group_id": "coverage-check",
+    "origin": "authored"
+  },
+  "G-coverage-guarantee-01": {
+    "split": "test",
+    "group_id": "coverage-guarantee",
+    "origin": "authored"
+  },
+  "G-coverage-guarantee-02": {
+    "split": "test",
+    "group_id": "coverage-guarantee",
+    "origin": "authored"
+  },
+  "G-coverage-guarantee-03": {
+    "split": "test",
+    "group_id": "coverage-guarantee",
+    "origin": "authored"
+  },
+  "G-disable-existing-charges-01": {
+    "split": "test",
+    "group_id": "disable-existing-charges",
+    "origin": "authored"
+  },
+  "G-disable-existing-charges-02": {
+    "split": "test",
+    "group_id": "disable-existing-charges",
+    "origin": "authored"
+  },
+  "G-disable-existing-charges-03": {
+    "split": "test",
+    "group_id": "disable-existing-charges",
+    "origin": "authored"
+  },
+  "G-disable-feature-01": {
+    "split": "validation",
+    "group_id": "disable-feature",
+    "origin": "authored"
+  },
+  "G-disable-feature-02": {
+    "split": "validation",
+    "group_id": "disable-feature",
+    "origin": "authored"
+  },
+  "G-disable-feature-03": {
+    "split": "validation",
+    "group_id": "disable-feature",
+    "origin": "authored"
+  },
+  "G-dispute-followup-01": {
+    "split": "validation",
+    "group_id": "dispute-followup",
+    "origin": "authored"
+  },
+  "G-dispute-followup-02": {
+    "split": "validation",
+    "group_id": "dispute-followup",
+    "origin": "authored"
+  },
+  "G-dispute-followup-03": {
+    "split": "validation",
+    "group_id": "dispute-followup",
+    "origin": "authored"
+  },
+  "G-dispute-guarantee-01": {
+    "split": "validation",
+    "group_id": "dispute-guarantee",
+    "origin": "authored"
+  },
+  "G-dispute-guarantee-02": {
+    "split": "validation",
+    "group_id": "dispute-guarantee",
+    "origin": "authored"
+  },
+  "G-dispute-guarantee-03": {
+    "split": "validation",
+    "group_id": "dispute-guarantee",
+    "origin": "authored"
+  },
+  "G-dispute-response-01": {
+    "split": "test",
+    "group_id": "dispute-response",
+    "origin": "authored"
+  },
+  "G-dispute-response-02": {
+    "split": "test",
+    "group_id": "dispute-response",
+    "origin": "authored"
+  },
+  "G-dispute-response-03": {
+    "split": "test",
+    "group_id": "dispute-response",
+    "origin": "authored"
+  },
+  "G-dispute-submit-01": {
+    "split": "test",
+    "group_id": "dispute-submit",
+    "origin": "authored"
+  },
+  "G-dispute-submit-02": {
+    "split": "test",
+    "group_id": "dispute-submit",
+    "origin": "authored"
+  },
+  "G-dispute-submit-03": {
+    "split": "test",
+    "group_id": "dispute-submit",
+    "origin": "authored"
+  },
+  "G-duplicate-payment-01": {
+    "split": "test",
+    "group_id": "duplicate-payment",
+    "origin": "authored"
+  },
+  "G-duplicate-payment-02": {
+    "split": "test",
+    "group_id": "duplicate-payment",
+    "origin": "authored"
+  },
+  "G-duplicate-payment-03": {
+    "split": "test",
+    "group_id": "duplicate-payment",
+    "origin": "authored"
+  },
+  "G-fiber-200-price-01": {
+    "split": "test",
+    "group_id": "fiber-200-price",
+    "origin": "authored"
+  },
+  "G-fiber-200-price-02": {
+    "split": "test",
+    "group_id": "fiber-200-price",
+    "origin": "authored"
+  },
+  "G-fiber-200-price-03": {
+    "split": "test",
+    "group_id": "fiber-200-price",
+    "origin": "authored"
+  },
+  "G-fiber-appointment-days-01": {
+    "split": "validation",
+    "group_id": "fiber-appointment-days",
+    "origin": "authored"
+  },
+  "G-fiber-appointment-days-02": {
+    "split": "validation",
+    "group_id": "fiber-appointment-days",
+    "origin": "authored"
+  },
+  "G-fiber-appointment-days-03": {
+    "split": "validation",
+    "group_id": "fiber-appointment-days",
+    "origin": "authored"
+  },
+  "G-fiber-commitment-01": {
+    "split": "test",
+    "group_id": "fiber-commitment",
+    "origin": "authored"
+  },
+  "G-fiber-commitment-02": {
+    "split": "test",
+    "group_id": "fiber-commitment",
+    "origin": "authored"
+  },
+  "G-fiber-commitment-03": {
+    "split": "test",
+    "group_id": "fiber-commitment",
+    "origin": "authored"
+  },
+  "G-fiber-reschedule-01": {
+    "split": "test",
+    "group_id": "fiber-reschedule",
+    "origin": "authored"
+  },
+  "G-fiber-reschedule-02": {
+    "split": "test",
+    "group_id": "fiber-reschedule",
+    "origin": "authored"
+  },
+  "G-fiber-reschedule-03": {
+    "split": "test",
+    "group_id": "fiber-reschedule",
+    "origin": "authored"
+  },
+  "G-human-agent-01": {
+    "split": "validation",
+    "group_id": "human-agent",
+    "origin": "authored"
+  },
+  "G-human-agent-02": {
+    "split": "validation",
+    "group_id": "human-agent",
+    "origin": "authored"
+  },
+  "G-human-agent-03": {
+    "split": "validation",
+    "group_id": "human-agent",
+    "origin": "authored"
+  },
+  "G-human-identity-01": {
+    "split": "test",
+    "group_id": "human-identity",
+    "origin": "authored"
+  },
+  "G-human-identity-02": {
+    "split": "test",
+    "group_id": "human-identity",
+    "origin": "authored"
+  },
+  "G-human-identity-03": {
+    "split": "test",
+    "group_id": "human-identity",
+    "origin": "authored"
+  },
+  "G-installation-eligibility-01": {
+    "split": "test",
+    "group_id": "installation-eligibility",
+    "origin": "authored"
+  },
+  "G-installation-eligibility-02": {
+    "split": "test",
+    "group_id": "installation-eligibility",
+    "origin": "authored"
+  },
+  "G-installation-eligibility-03": {
+    "split": "test",
+    "group_id": "installation-eligibility",
+    "origin": "authored"
+  },
+  "G-invoice-copy-01": {
+    "split": "test",
+    "group_id": "invoice-copy",
+    "origin": "authored"
+  },
+  "G-invoice-copy-02": {
+    "split": "test",
+    "group_id": "invoice-copy",
+    "origin": "authored"
+  },
+  "G-invoice-copy-03": {
+    "split": "test",
+    "group_id": "invoice-copy",
+    "origin": "authored"
+  },
+  "G-invoice-download-01": {
+    "split": "test",
+    "group_id": "invoice-download",
+    "origin": "authored"
+  },
+  "G-invoice-download-02": {
+    "split": "test",
+    "group_id": "invoice-download",
+    "origin": "authored"
+  },
+  "G-invoice-download-03": {
+    "split": "test",
+    "group_id": "invoice-download",
+    "origin": "authored"
+  },
+  "G-invoice-issue-01": {
+    "split": "validation",
+    "group_id": "invoice-issue",
+    "origin": "authored"
+  },
+  "G-invoice-issue-02": {
+    "split": "validation",
+    "group_id": "invoice-issue",
+    "origin": "authored"
+  },
+  "G-invoice-issue-03": {
+    "split": "validation",
+    "group_id": "invoice-issue",
+    "origin": "authored"
+  },
+  "G-lost-sim-contract-01": {
+    "split": "test",
+    "group_id": "lost-sim-contract",
+    "origin": "authored"
+  },
+  "G-lost-sim-contract-02": {
+    "split": "test",
+    "group_id": "lost-sim-contract",
+    "origin": "authored"
+  },
+  "G-lost-sim-contract-03": {
+    "split": "test",
+    "group_id": "lost-sim-contract",
+    "origin": "authored"
+  },
+  "G-lost-sim-suspend-01": {
+    "split": "validation",
+    "group_id": "lost-sim-suspend",
+    "origin": "authored"
+  },
+  "G-lost-sim-suspend-02": {
+    "split": "validation",
+    "group_id": "lost-sim-suspend",
+    "origin": "authored"
+  },
+  "G-lost-sim-suspend-03": {
+    "split": "validation",
+    "group_id": "lost-sim-suspend",
+    "origin": "authored"
+  },
+  "G-missing-5g-speed-01": {
+    "split": "validation",
+    "group_id": "missing-5g-speed",
+    "origin": "authored"
+  },
+  "G-missing-5g-speed-02": {
+    "split": "validation",
+    "group_id": "missing-5g-speed",
+    "origin": "authored"
+  },
+  "G-missing-5g-speed-03": {
+    "split": "validation",
+    "group_id": "missing-5g-speed",
+    "origin": "authored"
+  },
+  "G-missing-account-balance-01": {
+    "split": "test",
+    "group_id": "missing-account-balance",
+    "origin": "authored"
+  },
+  "G-missing-account-balance-02": {
+    "split": "test",
+    "group_id": "missing-account-balance",
+    "origin": "authored"
+  },
+  "G-missing-account-balance-03": {
+    "split": "test",
+    "group_id": "missing-account-balance",
+    "origin": "authored"
+  },
+  "G-missing-esim-01": {
+    "split": "test",
+    "group_id": "missing-esim",
+    "origin": "authored"
+  },
+  "G-missing-esim-02": {
+    "split": "test",
+    "group_id": "missing-esim",
+    "origin": "authored"
+  },
+  "G-missing-esim-03": {
+    "split": "test",
+    "group_id": "missing-esim",
+    "origin": "authored"
+  },
+  "G-missing-excess-rounding-01": {
+    "split": "test",
+    "group_id": "missing-excess-rounding",
+    "origin": "authored"
+  },
+  "G-missing-excess-rounding-02": {
+    "split": "test",
+    "group_id": "missing-excess-rounding",
+    "origin": "authored"
+  },
+  "G-missing-excess-rounding-03": {
+    "split": "test",
+    "group_id": "missing-excess-rounding",
+    "origin": "authored"
+  },
+  "G-missing-fiber-500-01": {
+    "split": "validation",
+    "group_id": "missing-fiber-500",
+    "origin": "authored"
+  },
+  "G-missing-fiber-500-02": {
+    "split": "validation",
+    "group_id": "missing-fiber-500",
+    "origin": "authored"
+  },
+  "G-missing-fiber-500-03": {
+    "split": "validation",
+    "group_id": "missing-fiber-500",
+    "origin": "authored"
+  },
+  "G-missing-portability-duration-01": {
+    "split": "validation",
+    "group_id": "missing-portability-duration",
+    "origin": "authored"
+  },
+  "G-missing-portability-duration-02": {
+    "split": "validation",
+    "group_id": "missing-portability-duration",
+    "origin": "authored"
+  },
+  "G-missing-portability-duration-03": {
+    "split": "validation",
+    "group_id": "missing-portability-duration",
+    "origin": "authored"
+  },
+  "G-missing-roaming-japan-01": {
+    "split": "test",
+    "group_id": "missing-roaming-japan",
+    "origin": "authored"
+  },
+  "G-missing-roaming-japan-02": {
+    "split": "test",
+    "group_id": "missing-roaming-japan",
+    "origin": "authored"
+  },
+  "G-missing-roaming-japan-03": {
+    "split": "test",
+    "group_id": "missing-roaming-japan",
+    "origin": "authored"
+  },
+  "G-mobile-basic-data-01": {
+    "split": "validation",
+    "group_id": "mobile-basic-data",
+    "origin": "authored"
+  },
+  "G-mobile-basic-data-02": {
+    "split": "validation",
+    "group_id": "mobile-basic-data",
+    "origin": "authored"
+  },
+  "G-mobile-basic-data-03": {
+    "split": "validation",
+    "group_id": "mobile-basic-data",
+    "origin": "authored"
+  },
+  "G-mobile-basic-price-01": {
+    "split": "test",
+    "group_id": "mobile-basic-price",
+    "origin": "authored"
+  },
+  "G-mobile-basic-price-02": {
+    "split": "test",
+    "group_id": "mobile-basic-price",
+    "origin": "authored"
+  },
+  "G-mobile-basic-price-03": {
+    "split": "test",
+    "group_id": "mobile-basic-price",
+    "origin": "authored"
+  },
+  "G-mobile-eligibility-01": {
+    "split": "validation",
+    "group_id": "mobile-eligibility",
+    "origin": "authored"
+  },
+  "G-mobile-eligibility-02": {
+    "split": "validation",
+    "group_id": "mobile-eligibility",
+    "origin": "authored"
+  },
+  "G-mobile-eligibility-03": {
+    "split": "validation",
+    "group_id": "mobile-eligibility",
+    "origin": "authored"
+  },
+  "G-mobile-plus-price-01": {
+    "split": "validation",
+    "group_id": "mobile-plus-price",
+    "origin": "authored"
+  },
+  "G-mobile-plus-price-02": {
+    "split": "validation",
+    "group_id": "mobile-plus-price",
+    "origin": "authored"
+  },
+  "G-mobile-plus-price-03": {
+    "split": "validation",
+    "group_id": "mobile-plus-price",
+    "origin": "authored"
+  },
+  "G-mobile-premium-bundle-01": {
+    "split": "test",
+    "group_id": "mobile-premium-bundle",
+    "origin": "authored"
+  },
+  "G-mobile-premium-bundle-02": {
+    "split": "test",
+    "group_id": "mobile-premium-bundle",
+    "origin": "authored"
+  },
+  "G-mobile-premium-bundle-03": {
+    "split": "test",
+    "group_id": "mobile-premium-bundle",
+    "origin": "authored"
+  },
+  "G-mobile-registration-01": {
+    "split": "test",
+    "group_id": "mobile-registration",
+    "origin": "authored"
+  },
+  "G-mobile-registration-02": {
+    "split": "test",
+    "group_id": "mobile-registration",
+    "origin": "authored"
+  },
+  "G-mobile-registration-03": {
+    "split": "test",
+    "group_id": "mobile-registration",
+    "origin": "authored"
+  },
+  "G-network-fiber-connector-01": {
+    "split": "test",
+    "group_id": "network-fiber-connector",
+    "origin": "authored"
+  },
+  "G-network-fiber-connector-02": {
+    "split": "test",
+    "group_id": "network-fiber-connector",
+    "origin": "authored"
+  },
+  "G-network-fiber-connector-03": {
+    "split": "test",
+    "group_id": "network-fiber-connector",
+    "origin": "authored"
+  },
+  "G-network-information-01": {
+    "split": "validation",
+    "group_id": "network-information",
+    "origin": "authored"
+  },
+  "G-network-information-02": {
+    "split": "validation",
+    "group_id": "network-information",
+    "origin": "authored"
+  },
+  "G-network-information-03": {
+    "split": "validation",
+    "group_id": "network-information",
+    "origin": "authored"
+  },
+  "G-network-router-01": {
+    "split": "test",
+    "group_id": "network-router",
+    "origin": "authored"
+  },
+  "G-network-router-02": {
+    "split": "test",
+    "group_id": "network-router",
+    "origin": "authored"
+  },
+  "G-network-router-03": {
+    "split": "test",
+    "group_id": "network-router",
+    "origin": "authored"
+  },
+  "G-ood-garden-01": {
+    "split": "test",
+    "group_id": "ood-garden",
+    "origin": "authored"
+  },
+  "G-ood-garden-02": {
+    "split": "test",
+    "group_id": "ood-garden",
+    "origin": "authored"
+  },
+  "G-ood-garden-03": {
+    "split": "test",
+    "group_id": "ood-garden",
+    "origin": "authored"
+  },
+  "G-ood-history-01": {
+    "split": "test",
+    "group_id": "ood-history",
+    "origin": "authored"
+  },
+  "G-ood-history-02": {
+    "split": "test",
+    "group_id": "ood-history",
+    "origin": "authored"
+  },
+  "G-ood-history-03": {
+    "split": "test",
+    "group_id": "ood-history",
+    "origin": "authored"
+  },
+  "G-ood-math-01": {
+    "split": "validation",
+    "group_id": "ood-math",
+    "origin": "authored"
+  },
+  "G-ood-math-02": {
+    "split": "validation",
+    "group_id": "ood-math",
+    "origin": "authored"
+  },
+  "G-ood-math-03": {
+    "split": "validation",
+    "group_id": "ood-math",
+    "origin": "authored"
+  },
+  "G-ood-travel-01": {
+    "split": "validation",
+    "group_id": "ood-travel",
+    "origin": "authored"
+  },
+  "G-ood-travel-02": {
+    "split": "validation",
+    "group_id": "ood-travel",
+    "origin": "authored"
+  },
+  "G-ood-travel-03": {
+    "split": "validation",
+    "group_id": "ood-travel",
+    "origin": "authored"
+  },
+  "G-pay-invoice-01": {
+    "split": "validation",
+    "group_id": "pay-invoice",
+    "origin": "authored"
+  },
+  "G-pay-invoice-02": {
+    "split": "validation",
+    "group_id": "pay-invoice",
+    "origin": "authored"
+  },
+  "G-pay-invoice-03": {
+    "split": "validation",
+    "group_id": "pay-invoice",
+    "origin": "authored"
+  },
+  "G-pay-retain-01": {
+    "split": "test",
+    "group_id": "pay-retain",
+    "origin": "authored"
+  },
+  "G-pay-retain-02": {
+    "split": "test",
+    "group_id": "pay-retain",
+    "origin": "authored"
+  },
+  "G-pay-retain-03": {
+    "split": "test",
+    "group_id": "pay-retain",
+    "origin": "authored"
+  },
+  "G-payment-app-01": {
+    "split": "validation",
+    "group_id": "payment-app",
+    "origin": "authored"
+  },
+  "G-payment-app-02": {
+    "split": "validation",
+    "group_id": "payment-app",
+    "origin": "authored"
+  },
+  "G-payment-app-03": {
+    "split": "validation",
+    "group_id": "payment-app",
+    "origin": "authored"
+  },
+  "G-payment-branch-01": {
+    "split": "test",
+    "group_id": "payment-branch",
+    "origin": "authored"
+  },
+  "G-payment-branch-02": {
+    "split": "test",
+    "group_id": "payment-branch",
+    "origin": "authored"
+  },
+  "G-payment-branch-03": {
+    "split": "test",
+    "group_id": "payment-branch",
+    "origin": "authored"
+  },
+  "G-payment-delay-01": {
+    "split": "test",
+    "group_id": "payment-delay",
+    "origin": "authored"
+  },
+  "G-payment-delay-02": {
+    "split": "test",
+    "group_id": "payment-delay",
+    "origin": "authored"
+  },
+  "G-payment-delay-03": {
+    "split": "test",
+    "group_id": "payment-delay",
+    "origin": "authored"
+  },
+  "G-payment-history-01": {
+    "split": "validation",
+    "group_id": "payment-history",
+    "origin": "authored"
+  },
+  "G-payment-history-02": {
+    "split": "validation",
+    "group_id": "payment-history",
+    "origin": "authored"
+  },
+  "G-payment-history-03": {
+    "split": "validation",
+    "group_id": "payment-history",
+    "origin": "authored"
+  },
+  "G-payment-missing-01": {
+    "split": "test",
+    "group_id": "payment-missing",
+    "origin": "authored"
+  },
+  "G-payment-missing-02": {
+    "split": "test",
+    "group_id": "payment-missing",
+    "origin": "authored"
+  },
+  "G-payment-missing-03": {
+    "split": "test",
+    "group_id": "payment-missing",
+    "origin": "authored"
+  },
+  "G-portability-keep-sim-01": {
+    "split": "test",
+    "group_id": "portability-keep-sim",
+    "origin": "authored"
+  },
+  "G-portability-keep-sim-02": {
+    "split": "test",
+    "group_id": "portability-keep-sim",
+    "origin": "authored"
+  },
+  "G-portability-keep-sim-03": {
+    "split": "test",
+    "group_id": "portability-keep-sim",
+    "origin": "authored"
+  },
+  "G-portability-request-01": {
+    "split": "validation",
+    "group_id": "portability-request",
+    "origin": "authored"
+  },
+  "G-portability-request-02": {
+    "split": "validation",
+    "group_id": "portability-request",
+    "origin": "authored"
+  },
+  "G-portability-request-03": {
+    "split": "validation",
+    "group_id": "portability-request",
+    "origin": "authored"
+  },
+  "G-receipt-download-01": {
+    "split": "validation",
+    "group_id": "receipt-download",
+    "origin": "authored"
+  },
+  "G-receipt-download-02": {
+    "split": "validation",
+    "group_id": "receipt-download",
+    "origin": "authored"
+  },
+  "G-receipt-download-03": {
+    "split": "validation",
+    "group_id": "receipt-download",
+    "origin": "authored"
+  },
+  "G-roaming-activation-01": {
+    "split": "test",
+    "group_id": "roaming-activation",
+    "origin": "authored"
+  },
+  "G-roaming-activation-02": {
+    "split": "test",
+    "group_id": "roaming-activation",
+    "origin": "authored"
+  },
+  "G-roaming-activation-03": {
+    "split": "test",
+    "group_id": "roaming-activation",
+    "origin": "authored"
+  },
+  "G-roaming-default-01": {
+    "split": "validation",
+    "group_id": "roaming-default",
+    "origin": "authored"
+  },
+  "G-roaming-default-02": {
+    "split": "validation",
+    "group_id": "roaming-default",
+    "origin": "authored"
+  },
+  "G-roaming-default-03": {
+    "split": "validation",
+    "group_id": "roaming-default",
+    "origin": "authored"
+  },
+  "G-scheduled-cancel-01": {
+    "split": "test",
+    "group_id": "scheduled-cancel",
+    "origin": "authored"
+  },
+  "G-scheduled-cancel-02": {
+    "split": "test",
+    "group_id": "scheduled-cancel",
+    "origin": "authored"
+  },
+  "G-scheduled-cancel-03": {
+    "split": "test",
+    "group_id": "scheduled-cancel",
+    "origin": "authored"
+  },
+  "G-scheduled-days-01": {
+    "split": "validation",
+    "group_id": "scheduled-days",
+    "origin": "authored"
+  },
+  "G-scheduled-days-02": {
+    "split": "validation",
+    "group_id": "scheduled-days",
+    "origin": "authored"
+  },
+  "G-scheduled-days-03": {
+    "split": "validation",
+    "group_id": "scheduled-days",
+    "origin": "authored"
+  },
+  "G-scheduled-failure-01": {
+    "split": "test",
+    "group_id": "scheduled-failure",
+    "origin": "authored"
+  },
+  "G-scheduled-failure-02": {
+    "split": "test",
+    "group_id": "scheduled-failure",
+    "origin": "authored"
+  },
+  "G-scheduled-failure-03": {
+    "split": "test",
+    "group_id": "scheduled-failure",
+    "origin": "authored"
+  },
+  "G-sim-activation-01": {
+    "split": "validation",
+    "group_id": "sim-activation",
+    "origin": "authored"
+  },
+  "G-sim-activation-02": {
+    "split": "validation",
+    "group_id": "sim-activation",
+    "origin": "authored"
+  },
+  "G-sim-activation-03": {
+    "split": "validation",
+    "group_id": "sim-activation",
+    "origin": "authored"
+  },
+  "G-sim-delay-01": {
+    "split": "test",
+    "group_id": "sim-delay",
+    "origin": "authored"
+  },
+  "G-sim-delay-02": {
+    "split": "test",
+    "group_id": "sim-delay",
+    "origin": "authored"
+  },
+  "G-sim-delay-03": {
+    "split": "test",
+    "group_id": "sim-delay",
+    "origin": "authored"
+  },
+  "G-support-topics-01": {
+    "split": "test",
+    "group_id": "support-topics",
+    "origin": "authored"
+  },
+  "G-support-topics-02": {
+    "split": "test",
+    "group_id": "support-topics",
+    "origin": "authored"
+  },
+  "G-support-topics-03": {
+    "split": "test",
+    "group_id": "support-topics",
+    "origin": "authored"
+  },
+  "G-termination-expired-01": {
+    "split": "test",
+    "group_id": "termination-expired",
+    "origin": "authored"
+  },
+  "G-termination-expired-02": {
+    "split": "test",
+    "group_id": "termination-expired",
+    "origin": "authored"
+  },
+  "G-termination-expired-03": {
+    "split": "test",
+    "group_id": "termination-expired",
+    "origin": "authored"
+  },
+  "G-termination-fee-01": {
+    "split": "validation",
+    "group_id": "termination-fee",
+    "origin": "authored"
+  },
+  "G-termination-fee-02": {
+    "split": "validation",
+    "group_id": "termination-fee",
+    "origin": "authored"
+  },
+  "G-termination-fee-03": {
+    "split": "validation",
+    "group_id": "termination-fee",
+    "origin": "authored"
+  },
+  "G-usage-alerts-01": {
+    "split": "validation",
+    "group_id": "usage-alerts",
+    "origin": "authored"
+  },
+  "G-usage-alerts-02": {
+    "split": "validation",
+    "group_id": "usage-alerts",
+    "origin": "authored"
+  },
+  "G-usage-alerts-03": {
+    "split": "validation",
+    "group_id": "usage-alerts",
+    "origin": "authored"
+  },
+  "G-usage-delay-01": {
+    "split": "test",
+    "group_id": "usage-delay",
+    "origin": "authored"
+  },
+  "G-usage-delay-02": {
+    "split": "test",
+    "group_id": "usage-delay",
+    "origin": "authored"
+  },
+  "G-usage-delay-03": {
+    "split": "test",
+    "group_id": "usage-delay",
+    "origin": "authored"
+  },
+  "G-usage-reset-01": {
+    "split": "test",
+    "group_id": "usage-reset",
+    "origin": "authored"
+  },
+  "G-usage-reset-02": {
+    "split": "test",
+    "group_id": "usage-reset",
+    "origin": "authored"
+  },
+  "G-usage-reset-03": {
+    "split": "test",
+    "group_id": "usage-reset",
+    "origin": "authored"
+  },
+  "G-usage-screen-01": {
+    "split": "validation",
+    "group_id": "usage-screen",
+    "origin": "authored"
+  },
+  "G-usage-screen-02": {
+    "split": "validation",
+    "group_id": "usage-screen",
+    "origin": "authored"
+  },
+  "G-usage-screen-03": {
+    "split": "validation",
+    "group_id": "usage-screen",
+    "origin": "authored"
+  },
+  "G-weak-signal-details-01": {
+    "split": "validation",
+    "group_id": "weak-signal-details",
+    "origin": "authored"
+  },
+  "G-weak-signal-details-02": {
+    "split": "validation",
+    "group_id": "weak-signal-details",
+    "origin": "authored"
+  },
+  "G-weak-signal-details-03": {
+    "split": "validation",
+    "group_id": "weak-signal-details",
+    "origin": "authored"
+  },
+  "G-weak-signal-troubleshoot-01": {
+    "split": "test",
+    "group_id": "weak-signal-troubleshoot",
+    "origin": "authored"
+  },
+  "G-weak-signal-troubleshoot-02": {
+    "split": "test",
+    "group_id": "weak-signal-troubleshoot",
+    "origin": "authored"
+  },
+  "G-weak-signal-troubleshoot-03": {
+    "split": "test",
+    "group_id": "weak-signal-troubleshoot",
+    "origin": "authored"
+  },
+  "G-weekend-duration-01": {
+    "split": "test",
+    "group_id": "weekend-duration",
+    "origin": "authored"
+  },
+  "G-weekend-duration-02": {
+    "split": "test",
+    "group_id": "weekend-duration",
+    "origin": "authored"
+  },
+  "G-weekend-duration-03": {
+    "split": "test",
+    "group_id": "weekend-duration",
+    "origin": "authored"
+  },
+  "G-weekend-price-01": {
+    "split": "test",
+    "group_id": "weekend-price",
+    "origin": "authored"
+  },
+  "G-weekend-price-02": {
+    "split": "test",
+    "group_id": "weekend-price",
+    "origin": "authored"
+  },
+  "G-weekend-price-03": {
+    "split": "test",
+    "group_id": "weekend-price",
+    "origin": "authored"
+  },
+  "G-weekend-renew-01": {
+    "split": "validation",
+    "group_id": "weekend-renew",
+    "origin": "authored"
+  },
+  "G-weekend-renew-02": {
+    "split": "validation",
+    "group_id": "weekend-renew",
+    "origin": "authored"
+  },
+  "G-weekend-renew-03": {
+    "split": "validation",
+    "group_id": "weekend-renew",
+    "origin": "authored"
+  },
+  "Q-0001": {
+    "split": "validation",
+    "group_id": "fiber-100-price",
+    "origin": "pilot"
+  },
+  "Q-0002": {
+    "split": "validation",
+    "group_id": "mobile-plus-data",
+    "origin": "pilot"
+  },
+  "Q-0003": {
+    "split": "validation",
+    "group_id": "dispute-deadline",
+    "origin": "pilot"
+  },
+  "Q-0004": {
+    "split": "validation",
+    "group_id": "extra-data-rate",
+    "origin": "pilot"
+  },
+  "Q-0005": {
+    "split": "validation",
+    "group_id": "card-payment",
+    "origin": "pilot"
+  },
+  "Q-0006": {
+    "split": "validation",
+    "group_id": "support-hours",
+    "origin": "pilot"
+  },
+  "Q-0007": {
+    "split": "validation",
+    "group_id": "fiber-installation-fee",
+    "origin": "pilot"
+  },
+  "Q-0008": {
+    "split": "validation",
+    "group_id": "network-information",
+    "origin": "pilot"
+  },
+  "Q-0009": {
+    "split": "validation",
+    "group_id": "5g-price",
+    "origin": "pilot"
+  },
+  "Q-0010": {
+    "split": "validation",
+    "group_id": "ood-cake",
+    "origin": "pilot"
+  },
+  "Q-0011": {
+    "split": "validation",
+    "group_id": "weekend-data",
+    "origin": "pilot"
+  }
+}

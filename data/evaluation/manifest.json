@@ -1,27 +1,150 @@
 {
   "schema_version": 1,
-  "split": "validation",
-  "purpose": "expanded_pilot_not_final_golden_dataset",
+  "purpose": "version_aware_golden_dataset",
   "corpus_versions": [
     "v1",
     "v2",
     "v3"
   ],
-  "question_count": 11,
-  "annotation_count": 33,
-  "answerable_count": 28,
-  "ood_count": 3,
-  "validation_sha256": "2650b181517adfdb982b43778bbb71f609ead2559eddacb2c28438e373ba6026",
+  "total_unique_questions": 278,
+  "total_annotations": 834,
+  "split_rule": "manual group-level assignment; all previously used pilot questions validation only",
+  "counts": {
+    "validation": {
+      "unique_questions": 125,
+      "annotations": 375,
+      "question_groups": 48,
+      "questions_by_intent": {
+        "UNKNOWN": 7,
+        "activate_call_management_services": 3,
+        "activate_phone": 3,
+        "activate_roaming": 3,
+        "cancel_plan": 3,
+        "change_plan": 6,
+        "change_provider": 6,
+        "check_cancellation_fee": 3,
+        "check_excess_data_charges": 1,
+        "check_mobile_payments": 6,
+        "check_signal_coverage": 6,
+        "check_usage": 6,
+        "customer_service": 1,
+        "deactivate_call_management_services": 3,
+        "deactivate_phone": 3,
+        "dispute_invoice": 7,
+        "get_compensation": 3,
+        "human_agent": 3,
+        "install_internet": 4,
+        "invoices": 3,
+        "pay": 3,
+        "payment_methods": 4,
+        "report_poor_signal_coverage": 3,
+        "report_problem": 4,
+        "schedule_payments": 3,
+        "set_usage_limits": 3,
+        "sign_up_for_plan": 25
+      },
+      "by_snapshot": {
+        "v1": {
+          "annotations": 125,
+          "answerable": 99,
+          "in_domain_unanswerable": 19,
+          "ood": 7
+        },
+        "v2": {
+          "annotations": 125,
+          "answerable": 109,
+          "in_domain_unanswerable": 9,
+          "ood": 7
+        },
+        "v3": {
+          "annotations": 125,
+          "answerable": 105,
+          "in_domain_unanswerable": 13,
+          "ood": 7
+        }
+      }
+    },
+    "test": {
+      "unique_questions": 153,
+      "annotations": 459,
+      "question_groups": 51,
+      "questions_by_intent": {
+        "UNKNOWN": 6,
+        "activate_call_management_services": 6,
+        "activate_phone": 6,
+        "activate_roaming": 6,
+        "cancel_plan": 3,
+        "change_plan": 6,
+        "change_provider": 3,
+        "check_cancellation_fee": 3,
+        "check_excess_data_charges": 3,
+        "check_mobile_payments": 9,
+        "check_signal_coverage": 6,
+        "check_usage": 6,
+        "customer_service": 3,
+        "deactivate_call_management_services": 3,
+        "deactivate_phone": 3,
+        "dispute_invoice": 6,
+        "get_compensation": 6,
+        "human_agent": 3,
+        "install_internet": 6,
+        "invoices": 9,
+        "pay": 3,
+        "payment_methods": 3,
+        "report_poor_signal_coverage": 3,
+        "report_problem": 6,
+        "schedule_payments": 6,
+        "set_usage_limits": 6,
+        "sign_up_for_plan": 24
+      },
+      "by_snapshot": {
+        "v1": {
+          "annotations": 153,
+          "answerable": 126,
+          "in_domain_unanswerable": 21,
+          "ood": 6
+        },
+        "v2": {
+          "annotations": 153,
+          "answerable": 135,
+          "in_domain_unanswerable": 12,
+          "ood": 6
+        },
+        "v3": {
+          "annotations": 153,
+          "answerable": 129,
+          "in_domain_unanswerable": 18,
+          "ood": 6
+        }
+      }
+    }
+  },
+  "source_corpora": {
+    "v1": {
+      "documents_sha256": "2e7add6081ec9dce85b69249e82442004b90551454f9a7df4ce34849d9a85441",
+      "canonical_documents_sha256": "ddcc839c7dac9c7df8d114025aada6f52b7fd8c4d9d9c31446be9b773146464d"
+    },
+    "v2": {
+      "documents_sha256": "2efec58a5b3b50b1c9c0ded986dc334f88e247c6377b429c2e36b50e1832a0c9",
+      "canonical_documents_sha256": "8d879ab6a15ab2dc3830fcd0e1649eae3cb1161bb263d1c39e58d1273bc7d552"
+    },
+    "v3": {
+      "documents_sha256": "e9c0b55ffc811d501f46acc3ceed2ca4b938614b2cb1af57819fa45fdba05c3a",
+      "canonical_documents_sha256": "636529fd0002a3af001e4b782ccdd09964a38be77afa871e00e48f7a8266e590"
+    }
+  },
+  "validation_sha256": "4d707bd4eedc48d185b5c8516d5cb393a6b34ce83e588f954fa15142d68622a7",
+  "test_sha256": "ff9a897b5cfb3d360dd3b7f6f620f38573d0eb8f4beccf51b12412cc37c1940a",
+  "query_groups_sha256": "9ee7a596614777e921e2018d0db9e97fc42f7dcfd662ad33ccb6133cdba80c81",
+  "question_bank_sha256": "545fe7addfa1c36a2c609347da8403d6d4c498e33d42c0b8261696a31e24db54",
   "intent_document_map_sha256": "e2b771f97b84f5a758b1af7a532563e8771c69114f394884068e6dc9fffc16a6",
-  "intent_document_map_scope": "union_of_candidates_across_snapshots_filter_by_official_snapshot",
   "provenance": {
     "source": "novatel_synthetic",
     "taxonomy_source": "https://huggingface.co/datasets/bitext/Bitext-telco-llm-chatbot-training-dataset",
     "taxonomy_attribution": "Bitext Innovations (2024)",
     "taxonomy_license": "CDLA-Sharing-1.0",
-    "taxonomy_accessed_at": "2026-12-15",
-    "creation_method": "Original fictional business policies and annotations; AI-assisted drafting",
     "bitext_responses_used": false,
+    "creation_method": "Original synthetic questions authored from fictional corpus, AI-assisted drafting; no Bitext responses or retrieval scores used",
     "human_review_status": "pending"
   }
 }
