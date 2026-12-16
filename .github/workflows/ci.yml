@@ -38,4 +38,4 @@ jobs:
           python -c "import faiss"
           config_test=tests/test_config.py
           if [[ ! -f "$config_test" ]]; then config_test=tests/test_rag.py; fi
-          python -m pytest -q "$config_test" tests/test_ingestion.py tests/test_chunking.py tests/test_embeddings.py tests/test_indexer.py tests/test_retriever.py tests/test_guard.py tests/test_golden_dataset.py tests/test_evaluation.py tests/test_health_metrics.py tests/test_validation_runner.py
+          python -m pytest -q "$config_test" tests/test_ingestion.py tests/test_chunking.py tests/test_embeddings.py tests/test_indexer.py tests/test_retriever.py tests/test_guard.py tests/test_golden_dataset.py tests/test_evaluation.py tests/test_health_metrics.py tests/test_validation_runner.py test_retrieval_experiment.py
