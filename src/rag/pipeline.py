@@ -1,4 +1,4 @@
-"""Deterministic RAG orchestration, independent of API and database."""
+"""Guarded RAG orchestration, independent of API and database."""
 
 import json
 import re
@@ -59,15 +59,15 @@ def _metadata(context, default_version: str) -> dict:
 
 
 class RAGPipeline:
-    """First pipeline implementation: extractive deterministic mode only.
+    """Guarded RAG with optional internally injected LLM router.
 
     Inject the shared Retriever and Settings. The official snapshot is
-    independent of CURRENT.json. NLP, LLM routing, repository and tracing
+    independent of CURRENT.json. NLP, repository and tracing
     are not yet wired, and are not simulated as if available.
     """
 
     def __init__(self, retriever, *, settings=None, official_corpus_version: str = "v1",
-                 experimental_reranking=None):
+                 experimental_reranking=None, llm_router=None):
         if settings is None:
             from src.config import get_settings
             settings = get_settings()
@@ -76,6 +76,7 @@ class RAGPipeline:
         self._official_version = _version(official_corpus_version)
         # Trusted internal injection only; never accepted from request context.
         self._experimental_reranking = experimental_reranking
+        self._llm_router = llm_router
 
     def answer(self, query: str, *, context: dict | None = None, mode: str | None = None) -> dict:
         """Build a canonical Interaction; technical failures use status=error.
@@ -127,8 +128,8 @@ class RAGPipeline:
 
         stage = "MODE_UNAVAILABLE"
         try:
-            if requested_mode != "deterministic":
-                raise RuntimeError("LLM router is not implemented yet")
+            if requested_mode != "deterministic" and self._llm_router is None:
+                raise RuntimeError("LLM router not injected")
 
             stage = "OFFICIAL_CORPUS_ERROR"
             version = metadata["official_corpus_version"]
@@ -166,7 +167,12 @@ class RAGPipeline:
             record["accepted_chunk_ids"] = [h["chunk_id"] for h in accepted]
 
             stage = "FALLBACK_ERROR"
-            response = generate_fallback(accepted)
+            if requested_mode == "deterministic" or not accepted:
+                response = generate_fallback(accepted)
+            else:
+                stage = "LLM_ROUTER_ERROR"
+                response = self._llm_router.generate(
+                    None, query=query, accepted_hits=accepted, mode=requested_mode)
             record.update(response)
             if not accepted:
                 record["abstention_reason"] = reason

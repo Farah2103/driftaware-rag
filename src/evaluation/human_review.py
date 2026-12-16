@@ -2,7 +2,6 @@
 
 from collections import Counter
 from datetime import datetime
-from math import isfinite
 
 from src.evaluation._common import index_truth, join_key, pair, ratio
 from src.llm.fallback import generate_fallback
@@ -143,7 +142,12 @@ def summarize_review(evidence_rows, edited_rows):
     problems = []
     for k, original in evidence.items():
         row = edited[k]
-        if set(row) != set(FIELDS) or any(row[f] != original[f] for f in EVIDENCE_FIELDS):
+        # Excel on Windows may change embedded LF to CRLF inside CSV cells.
+        # Normalize only line endings, preserving all other evidence characters.
+        def newline_normalized(value):
+            return value.replace("\r\n", "\n").replace("\r", "\n")
+        if set(row) != set(FIELDS) or any(
+                newline_normalized(row[f]) != newline_normalized(original[f]) for f in EVIDENCE_FIELDS):
             raise ValueError(f"Evidence cells changed for {k[0]}")
         a, b, notes = (row[f].strip() for f in MANUAL_FIELDS)
         auto[original["automatic_outcome"]] += 1
