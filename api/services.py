@@ -30,10 +30,21 @@ def _build_service():
     tracer = RAGTracer(settings)
     rag = RAGPipeline(TracedRetriever(retriever, tracer), settings=settings,
                       official_corpus_version=version, llm_router=TracedRouter(router, tracer))
-    return PersistedRAG(TracedRAG(rag, tracer), Repository(create_database(settings.database_url)))
+    from src.rag.index_manager import IndexManager
+    from src.monitoring.remediation_service import RemediationService
+
+    repository = Repository(create_database(settings.database_url))
+    manager = IndexManager(embedder, settings=settings, official_version=version)
+    service = RemediationService(manager, repository)
+    return PersistedRAG(TracedRAG(rag, tracer), repository), manager, service
 
 
 def get_rag():
     # lru_cache alone permits duplicate concurrent initializations.
     with _service_lock:
-        return _build_service()
+        return _build_service()[0]
+
+
+def get_remediation_service():
+    with _service_lock:
+        return _build_service()[2]
