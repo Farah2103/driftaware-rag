@@ -274,11 +274,17 @@ def _execute(scenarios, rag, repository, tracker, embedder, manager, seed, mode,
         "remediations": [], "error_code": None, "completed_weeks": 0,
         "total_weeks": len(resolved), "warnings": [],
         "configuration": {"n_queries": n_queries, "mode": mode, "thresholds": thresholds,
+                          "diagnostic": bool(scenarios[0].get("diagnostic", False)),
+                          "retrieval_threshold": scenarios[0].get("retrieval_threshold"),
                           "scenarios": [{k: s.get(k) for k in (
                               "code", "week", "split", "selection", "intensity",
                               "bitext_fraction", "official_corpus_version", "phase",
                               "simulate_provider_failure")} for s in resolved]},
     }
+    if scenarios[0].get("diagnostic", False):
+        campaign["warnings"].append("Campagne diagnostique : ne pas utiliser comme bilan validé")
+        if scenarios[0].get("retrieval_threshold") is None:
+            campaign["warnings"].append("Seuil retrieval non calibré : aucune source acceptée par le guard")
     if resolved[0].get("bitext_fraction", 0) == 0:
         campaign["warnings"].append("Référence sans trafic Bitext traité")
     repository.save_campaign(campaign)
@@ -337,6 +343,8 @@ def _execute(scenarios, rag, repository, tracker, embedder, manager, seed, mode,
             # Les labels restent dans truth, jamais dans l'appel rag.answer.
             report = _report(s, interactions, rows, reference, reference_embeddings,
                              embeddings, manager, services, lexical, campaign_id, embedder)
+            if scenarios[0].get("diagnostic", False):
+                report["diagnostic"] = True
             report["alerts"] = services.evaluate_alerts(report, thresholds)
             previous_alerts[s["code"]] = report["alerts"]
             report["traffic_sha256"] = hashlib.sha256(_json(redact(rows)).encode("utf-8")).hexdigest()

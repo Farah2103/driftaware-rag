@@ -53,7 +53,7 @@ class CampaignRAG:
         return service.answer(query, context=context, mode=mode)
 
 
-def check_inputs(settings, scenarios):
+def check_inputs(settings, scenarios, *, diagnostic=False):
     """Retourne les blocages sans créer de campagne ni charger E5."""
     errors = []
     try:
@@ -64,7 +64,7 @@ def check_inputs(settings, scenarios):
         load_thresholds(ROOT / "configs" / "monitoring.yaml")
     except (OSError, ValueError, SimulationDependencyError) as exc:
         errors.append(str(exc))
-    if settings.retrieval_threshold is None:
+    if settings.retrieval_threshold is None and not diagnostic:
         errors.append("retrieval_threshold non calibré dans la configuration RAG")
     data = Path(settings.data_dir)
     required = [data / "processed" / "train.csv",
@@ -153,6 +153,8 @@ def main():
     parser.add_argument("--n-queries", type=int, default=300)
     parser.add_argument("--mode", choices=("deterministic", "offline"), default="deterministic")
     parser.add_argument("--check", action="store_true", help="Vérifier sans lancer de campagne")
+    parser.add_argument("--diagnostic", action="store_true",
+                        help="Autorise un essai dégradé si le seuil retrieval est nul")
     args = parser.parse_args()
     if args.seed is not None and args.seed < 0:
         parser.error("--seed doit être positif ou nul")
@@ -161,7 +163,10 @@ def main():
     from src.config import get_settings
     settings = get_settings()
     scenarios = load_scenarios(ROOT / "configs" / "scenarios.yaml")
-    errors = check_inputs(settings, scenarios)
+    errors = check_inputs(settings, scenarios, diagnostic=args.diagnostic)
+    if args.diagnostic and settings.retrieval_threshold is None:
+        print("Attention : seuil retrieval non calibré. Le guard refusera les sources. "
+              "Les résultats seront diagnostiques.", file=sys.stderr)
     if errors:
         print("Campagne non lancée. Éléments manquants ou non configurés :", file=sys.stderr)
         for error in errors:
@@ -191,7 +196,8 @@ def main():
     thresholds = load_thresholds(ROOT / "configs" / "monitoring.yaml")
     options = dict(campaign_id=campaign_id, n_queries=args.n_queries,
                    data_dir=str(settings.data_dir), report_dir=str(reports),
-                   lock_dir=str(settings.storage_dir), thresholds=thresholds)
+                   lock_dir=str(settings.storage_dir), thresholds=thresholds,
+                   diagnostic=args.diagnostic, retrieval_threshold=settings.retrieval_threshold)
     campaign = run_campaign([dict(s, **options) for s in scenarios], rag=rag,
                             repository=repository, tracker=ExperimentTracker(settings),
                             embedder=embedder, index_manager=manager, seed=seed, mode=args.mode)
