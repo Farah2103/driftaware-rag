@@ -4,17 +4,7 @@ from src.evaluation._common import Metrics, items, number, successful
 from src.evaluation.generation import evaluate_generation
 from src.evaluation.retrieval import evaluate_retrieval
 from src.monitoring._freshness import evaluate_freshness
-
-
-def _p95(values):
-    """Linear interpolation, including singleton samples."""
-    if not values:
-        return None
-    ordered = sorted(values)
-    pos = (len(ordered) - 1) * 0.95
-    lo = int(pos)
-    hi = min(lo + 1, len(ordered) - 1)
-    return ordered[lo] + (ordered[hi] - ordered[lo]) * (pos - lo)
+from src.monitoring.llm_metrics import _fallback_rate, _llm_requests, _p95
 
 
 def compute_health_metrics(interactions: list[dict], ground_truth: list[dict] | None = None,
@@ -65,7 +55,6 @@ def compute_health_metrics(interactions: list[dict], ground_truth: list[dict] | 
     metrics.rate("retrieval_reject_rate", rejected, raw_count)
 
     predictions, latency = [], []
-    attempted_llm = fallbacks = 0
     for row in interactions:
         ood = row.get("is_ood")
         if ood is not None:
@@ -77,11 +66,10 @@ def compute_health_metrics(interactions: list[dict], ground_truth: list[dict] | 
             if value < 0:
                 raise ValueError("Negative latency")
             latency.append(value)
-        if row.get("requested_mode") in ("offline", "local_first", "cloud_first") and row.get("provider_attempts"):
-            attempted_llm += 1
-            fallbacks += int(row.get("fallback_used") is True)
     metrics.rate("ood_rate", sum(predictions), len(predictions))
-    metrics.rate("fallback_rate", fallbacks, attempted_llm)
+    fallback, counts = _fallback_rate(_llm_requests(interactions))
+    metrics.values["fallback_rate"] = fallback
+    metrics.counts["fallback_rate"] = counts
     metrics.values["latency_p95_ms"] = _p95(latency)
     metrics.counts["latency_p95_ms"] = {"n_observations": len(latency)}
 
