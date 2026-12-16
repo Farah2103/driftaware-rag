@@ -1,0 +1,80 @@
+schema_version: 1
+seed: 42
+# Validation pour le développement. Figer le protocole avant le bilan sur test.
+split: validation
+# La copie inspectée ne contient pas les CSV traités de Farah.
+# Fixer une proportion convenue avant la campagne scientifique.
+bitext_fraction: 0.0
+
+scenarios:
+  - code: baseline
+    week: 1
+    timestamp: "2026-01-05T10:00:00Z"
+    official_corpus_version: v1
+    initial_index_corpus_version: v1
+    phase: normal
+    selection: baseline
+    intensity: 0.0
+    requested_mode: deterministic
+  - code: lexical_drift
+    week: 2
+    timestamp: "2026-01-12T10:00:00Z"
+    official_corpus_version: v1
+    initial_index_corpus_version: v1
+    phase: normal
+    selection: lexical
+    intensity: 1.0
+    requested_mode: deterministic
+  - code: intent_drift
+    week: 3
+    timestamp: "2026-01-19T10:00:00Z"
+    official_corpus_version: v1
+    initial_index_corpus_version: v1
+    phase: normal
+    selection: network
+    intensity: 0.7
+    requested_mode: deterministic
+  - code: new_product
+    week: 4
+    timestamp: "2026-01-26T10:00:00Z"
+    official_corpus_version: v2
+    initial_index_corpus_version: v1
+    phase: before
+    selection: product
+    intensity: 1.0
+    requested_mode: deterministic
+  - code: product_remediation
+    week: 5
+    timestamp: "2026-02-02T10:00:00Z"
+    official_corpus_version: v2
+    initial_index_corpus_version: v1
+    phase: after
+    replay_of: new_product
+    requested_mode: deterministic
+  - code: stale_corpus
+    week: 6
+    timestamp: "2026-02-09T10:00:00Z"
+    official_corpus_version: v3
+    initial_index_corpus_version: v2
+    phase: before
+    selection: stale
+    intensity: 1.0
+    requested_mode: deterministic
+  - code: corpus_remediation
+    week: 7
+    timestamp: "2026-02-16T10:00:00Z"
+    official_corpus_version: v3
+    initial_index_corpus_version: v2
+    phase: after
+    replay_of: stale_corpus
+    requested_mode: deterministic
+  - code: llm_outage
+    week: 8
+    timestamp: "2026-02-23T10:00:00Z"
+    official_corpus_version: v3
+    initial_index_corpus_version: v3
+    phase: normal
+    selection: outage
+    intensity: 0.0
+    requested_mode: offline
+    simulate_provider_failure: true
