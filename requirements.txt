@@ -11,6 +11,8 @@ pandas==2.2.3
 scipy==1.15.3
 pyarrow==20.0.0
 
+SQLAlchemy==2.0.44
+
 # NLP, machine learning and lexical retrieval
 scikit-learn==1.6.1
 joblib==1.5.2
