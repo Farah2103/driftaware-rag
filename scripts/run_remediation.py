@@ -8,6 +8,7 @@ from pathlib import Path
 from scripts.calibrate_retrieval import read_validation
 from src.evaluation.candidate import collect_validation_interactions, evaluate_candidate
 from src.monitoring.remediation import plan_remediation, apply_remediation
+from src.simulation.runner import CampaignBusy, campaign_lock
 
 
 def _name(value):
@@ -34,12 +35,21 @@ def main():
     args = parser.parse_args()
 
     from src.config import get_settings
+
+    settings = get_settings()
+    try:
+        with campaign_lock(settings.storage_dir):
+            return _run(args, settings, parser)
+    except CampaignBusy as exc:
+        parser.error(str(exc))
+
+
+def _run(args, settings, parser):
     from src.rag.embeddings import EmbeddingService
     from src.rag.index_manager import IndexManager
     from src.rag.pipeline import RAGPipeline
     from src.rag.retriever import Retriever
 
-    settings = get_settings()
     reports = Path(settings.storage_dir) / "reports"
     output = reports / _name(args.run_name)
     if output.exists():
@@ -51,9 +61,8 @@ def main():
     embedder = EmbeddingService(settings, local_files_only=args.local_files_only)
     manager = IndexManager(embedder, settings=settings, official_version=args.official_version)
 
-    # Shared service lock protects the pointer and official version during the
-    # entire transaction inside one process. Do not run another CLI/API writer
-    # concurrently. The default preview never calls the activation primitive.
+    # Le verrou interprocessus est acquis par main. Le verrou du gestionnaire
+    # protège aussi l'état dans ce processus. Le mode preview ne publie rien.
     with manager.remediation_lock:
         old = manager.get_active_index()
         official, official_manifest = manager.get_official_snapshot()

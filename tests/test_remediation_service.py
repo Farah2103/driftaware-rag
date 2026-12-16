@@ -1,6 +1,8 @@
 """Offline tests for corpus administration and remediation orchestration."""
 import os
+import tempfile
 import unittest
+from pathlib import Path
 from threading import RLock
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
@@ -84,6 +86,9 @@ class RemediationServiceTests(unittest.TestCase):
 class CorpusRouteTests(unittest.TestCase):
     def setUp(self):
         self.service = Mock()
+        self.storage = tempfile.TemporaryDirectory()
+        self.addCleanup(self.storage.cleanup)
+        self.service.manager.settings.storage_dir = Path(self.storage.name)
         self.app = FastAPI()
         self.app.include_router(router)
         self.app.dependency_overrides[get_remediation_service] = lambda: self.service

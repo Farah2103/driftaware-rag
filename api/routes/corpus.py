@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field
 
 from api.services import get_remediation_service
 from src.storage.database import StorageError
+from src.simulation.runner import CampaignBusy, campaign_lock
 
 router = APIRouter(prefix="/v1/corpus", tags=["corpus"])
 
@@ -33,7 +34,12 @@ def versions(service=Depends(get_remediation_service)):
 @router.post("/reindex", dependencies=[Depends(require_admin)])
 def reindex(request: ReindexRequest, service=Depends(get_remediation_service)):
     try:
-        result = service.reindex(request.corpus_version)
+        # Partage le verrou local avec les campagnes de simulation.
+        with campaign_lock(service.manager.settings.storage_dir):
+            result = service.reindex(request.corpus_version)
+    except CampaignBusy:
+        raise HTTPException(409, detail={"code": "CAMPAIGN_BUSY",
+                                         "message": "Une simulation ou remédiation est en cours"}) from None
     except ValueError:
         raise HTTPException(409, detail={"code": "CORPUS_CONFLICT",
                                          "message": "Corpus or validation inputs do not match"}) from None
