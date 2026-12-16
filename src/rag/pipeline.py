@@ -66,13 +66,16 @@ class RAGPipeline:
     are not yet wired, and are not simulated as if available.
     """
 
-    def __init__(self, retriever, *, settings=None, official_corpus_version: str = "v1"):
+    def __init__(self, retriever, *, settings=None, official_corpus_version: str = "v1",
+                 experimental_reranking=None):
         if settings is None:
             from src.config import get_settings
             settings = get_settings()
         self._retriever = retriever
         self._settings = settings
         self._official_version = _version(official_corpus_version)
+        # Trusted internal injection only; never accepted from request context.
+        self._experimental_reranking = experimental_reranking
 
     def answer(self, query: str, *, context: dict | None = None, mode: str | None = None) -> dict:
         """Build a canonical Interaction; technical failures use status=error.
@@ -148,18 +151,25 @@ class RAGPipeline:
             record["retrieved_documents"] = deepcopy(hits)
             record["retrieval_score"] = max((float(h["score"]) for h in hits), default=None)
 
-            stage = "GUARD_ERROR"
-            guarded = validate_context(hits, official,
-                                       self._settings.retrieval_threshold,
-                                       metadata["timestamp"])
-            accepted = guarded["accepted_hits"]
+            if self._experimental_reranking is None:
+                stage = "GUARD_ERROR"
+                guarded = validate_context(hits, official,
+                                           self._settings.retrieval_threshold,
+                                           metadata["timestamp"])
+                accepted, reason = guarded["accepted_hits"], guarded["reason"]
+            else:
+                stage = "RERANKING_ERROR"
+                accepted, reason = self._experimental_reranking.select(
+                    query, hits, index_manifest=index_manifest, official_manifest=manifest,
+                    official_documents=official, top_k=self._settings.top_k,
+                    timestamp=metadata["timestamp"])
             record["accepted_chunk_ids"] = [h["chunk_id"] for h in accepted]
 
             stage = "FALLBACK_ERROR"
             response = generate_fallback(accepted)
             record.update(response)
             if not accepted:
-                record["abstention_reason"] = guarded["reason"]
+                record["abstention_reason"] = reason
 
         except Exception:
             # Do not leak paths, credentials or raw exception messages.
