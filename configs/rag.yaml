@@ -25,3 +25,6 @@ llm_total_timeout_s: 45
 mlflow_tracking_uri: http://127.0.0.1:5000
 trace_enabled: true
 database_url: sqlite:///storage/app.db
+
+mlflow_tracking_uri: http://127.0.0.1:5000
+trace_enabled: true

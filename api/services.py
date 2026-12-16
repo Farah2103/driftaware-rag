@@ -25,9 +25,12 @@ def _build_service():
     from src.storage.repositories import Repository
     from src.rag.persisted import PersistedRAG
 
-    rag = RAGPipeline(retriever, settings=settings, official_corpus_version=version,
-                      llm_router=router)
-    return PersistedRAG(rag, Repository(create_database(settings.database_url)))
+    from src.tracking.tracing import RAGTracer, TracedRetriever, TracedRouter, TracedRAG
+
+    tracer = RAGTracer(settings)
+    rag = RAGPipeline(TracedRetriever(retriever, tracer), settings=settings,
+                      official_corpus_version=version, llm_router=TracedRouter(router, tracer))
+    return PersistedRAG(TracedRAG(rag, tracer), Repository(create_database(settings.database_url)))
 
 
 def get_rag():
