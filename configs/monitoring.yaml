@@ -1,0 +1,15 @@
+schema_version: 1
+calibration_status: experimental
+retrieval_threshold_reference: configs/rag.yaml (0.87, choix manuel sur validation)
+# Seuils provisoires de démonstration, à valider sur fenêtres indépendantes.
+min_support: 5
+thresholds:
+  intent_js_distance: 0.20
+  lexical_distance: 0.18
+  centroid_cosine_distance: 0.08
+  ood_rate: 0.30
+  no_relevant_document_rate: 0.25
+  stale_retrieval_rate: 0.05
+  document_coverage: 0.98
+  provider_error_rate: 0.20
+  error_rate: 0.05

@@ -27,7 +27,7 @@ def test_config_defaults(config_root):
     assert settings.device == "cpu"
     assert (settings.top_k, settings.chunk_size, settings.chunk_overlap) == (5, 256, 32)
     assert settings.seed == 42
-    assert settings.retrieval_threshold is None
+    assert settings.retrieval_threshold == pytest.approx(0.87)
     assert settings.llm_mode == "deterministic"
     assert settings.allow_cloud_fallback is False
     assert settings.storage_dir == config_root / "storage"

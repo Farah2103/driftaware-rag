@@ -1,0 +1,24 @@
+# Optional reproducible pipeline; run only after the existing data/cache are available.
+stages:
+  nlp:
+    cmd: python -m scripts.train_nlp --fast && python -m scripts.train_nlp --evaluate-test
+    deps:
+      - data/processed/train.csv
+      - data/processed/validation.csv
+      - data/processed/test.csv
+      - src/nlp
+      - scripts/train_nlp.py
+    outs:
+      - storage/models/nlp
+  retrieval_test:
+    cmd: python -m scripts.evaluate_final --run-name dvc-test
+    deps:
+      - data/evaluation/test.jsonl
+      - data/evaluation/manifest.json
+      - data/corpus
+      - configs/rag.yaml
+      - src/rag
+      - src/evaluation
+      - scripts/evaluate_final.py
+    outs:
+      - storage/reports/dvc-test

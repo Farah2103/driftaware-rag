@@ -36,7 +36,8 @@ def _build_service():
     repository = Repository(create_database(settings.database_url))
     manager = IndexManager(embedder, settings=settings, official_version=version)
     service = RemediationService(manager, repository)
-    return PersistedRAG(TracedRAG(rag, tracer), repository), manager, service
+    from src.nlp.service import NLPService, NLPAugmentedRAG
+    return PersistedRAG(NLPAugmentedRAG(TracedRAG(rag, tracer), NLPService(settings, embedder)), repository), manager, service
 
 
 def get_rag():

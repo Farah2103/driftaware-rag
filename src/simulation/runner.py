@@ -157,7 +157,8 @@ def _report(scenario, interactions, truth, reference, reference_embeddings,
     official, _ = manager.get_official_snapshot()
     active = manager.get_active_index()
     _, indexed = manager.inspect_candidate(active["index_version"])
-    health = services.compute_health_metrics(interactions, truth, official_documents=official)
+    annotations = list({(r["query_id"], r["official_corpus_version"]): r for r in truth}.values())
+    health = services.compute_health_metrics(interactions, annotations, official_documents=official)
     corpus = services.compute_corpus_drift(
         interactions, official, indexed_documents=indexed,
         reference_interactions=reference, embedder=embedder)
@@ -165,6 +166,8 @@ def _report(scenario, interactions, truth, reference, reference_embeddings,
     query = services.compute_query_drift(reference, interactions, lexical_vectorizer=lexical)
     semantic = services.compute_semantic_drift(reference_embeddings, current_embeddings, seed=scenario["seed"])
     drift = _merge_drift(query, semantic)
+    from src.nlp.topic_discovery import discover_topics
+    drift["topics"] = discover_topics([r["query"] for r in interactions], current_embeddings, seed=scenario["seed"])
     evaluation = {key: health.get(key) for key in (
         "recall_at_5", "precision_at_5", "hit_rate_at_5", "mrr_at_5", "citation_precision")}
     nlp_states = {row.get("nlp_status") for row in interactions}
@@ -276,11 +279,14 @@ def _execute(scenarios, rag, repository, tracker, embedder, manager, seed, mode,
         "configuration": {"n_queries": n_queries, "mode": mode, "thresholds": thresholds,
                           "diagnostic": bool(scenarios[0].get("diagnostic", False)),
                           "retrieval_threshold": scenarios[0].get("retrieval_threshold"),
+                          "experimental_replay": bool(scenarios[0].get("experimental_replay")),
                           "scenarios": [{k: s.get(k) for k in (
                               "code", "week", "split", "selection", "intensity",
                               "bitext_fraction", "official_corpus_version", "phase",
                               "simulate_provider_failure")} for s in resolved]},
     }
+    if scenarios[0].get("experimental_replay"):
+        campaign["warnings"].append("Reindexation expérimentale en runtime isolé; gates de production non approuvés")
     if scenarios[0].get("diagnostic", False):
         campaign["warnings"].append("Campagne diagnostique : ne pas utiliser comme bilan validé")
         if scenarios[0].get("retrieval_threshold") is None:
@@ -306,7 +312,11 @@ def _execute(scenarios, rag, repository, tracker, embedder, manager, seed, mode,
                 if actionable:
                     # La décision appartient à la semaine qui a produit les alertes.
                     source_week = next(x["week"] for x in resolved if x["code"] == source)
-                    result = _remediate(manager, repository, actionable, campaign_id, source_week)
+                    if scenarios[0].get("experimental_replay"):
+                        from src.simulation.experimental_replay import replay_reindex
+                        result = replay_reindex(manager, repository, campaign_id=campaign_id, week=source_week, root=root)
+                    else:
+                        result = _remediate(manager, repository, actionable, campaign_id, source_week)
                     campaign["remediations"].append(result)
                     if result["status"] != "applied":
                         campaign["warnings"].append(f"{s['code']}: correction {result['status']}")
@@ -322,6 +332,7 @@ def _execute(scenarios, rag, repository, tracker, embedder, manager, seed, mode,
             if s.get("simulate_provider_failure") and requested == "deterministic":
                 raise ValueError("Une panne simulée exige un mode LLM")
             interactions = []
+            embeddings = embedder.encode_queries([r["query"] for r in rows])
             for row in rows:
                 context = build_rag_context(row, campaign_id=campaign_id, request_id="REQ-" + uuid4().hex)
                 record = rag.answer(row["query"], context=context, mode=requested)
@@ -334,7 +345,6 @@ def _execute(scenarios, rag, repository, tracker, embedder, manager, seed, mode,
                     campaign["warnings"].append(f"{s['code']}: aucune tentative LLM, panne non observée")
                 elif any(a.get("status") != "error" for a in attempts):
                     raise ValueError("Un provider a réussi pendant la panne simulée")
-            embeddings = embedder.encode_queries([r["query"] for r in rows])
             if reference is None:
                 reference, reference_embeddings = interactions, embeddings
             if any(r.get("nlp_status") == "unavailable" for r in interactions):
@@ -345,6 +355,7 @@ def _execute(scenarios, rag, repository, tracker, embedder, manager, seed, mode,
                              embeddings, manager, services, lexical, campaign_id, embedder)
             if scenarios[0].get("diagnostic", False):
                 report["diagnostic"] = True
+            report["experimental_replay"] = bool(scenarios[0].get("experimental_replay"))
             report["alerts"] = services.evaluate_alerts(report, thresholds)
             previous_alerts[s["code"]] = report["alerts"]
             report["traffic_sha256"] = hashlib.sha256(_json(redact(rows)).encode("utf-8")).hexdigest()

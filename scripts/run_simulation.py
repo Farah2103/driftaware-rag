@@ -137,25 +137,33 @@ def make_campaign_rag(settings, embedder, repository, manager, scenarios):
     tracer = RAGTracer(settings)
     search = TracedRetriever(retriever, tracer)
     normal_router = LLMRouter(providers_from_settings(settings), settings=settings)
+    from src.nlp.service import NLPService, NLPAugmentedRAG
+    nlp = NLPService(settings, embedder)
 
     def build(router):
         pipeline = RAGPipeline(search, settings=isolated, official_corpus_version="v1",
                                llm_router=TracedRouter(router, tracer))
-        return PersistedRAG(TracedRAG(pipeline, tracer), repository)
+        return PersistedRAG(NLPAugmentedRAG(TracedRAG(pipeline, tracer), nlp), repository)
 
     return CampaignRAG(build(normal_router), build(make_outage_router()),
                        [s["code"] for s in scenarios if s.get("simulate_provider_failure")])
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=None)
     parser.add_argument("--n-queries", type=int, default=300)
     parser.add_argument("--mode", choices=("deterministic", "offline"), default="deterministic")
+    parser.add_argument("--split", choices=("validation", "test"), default=None)
+    parser.add_argument("--bitext-fraction", type=float, default=None)
+    parser.add_argument("--campaign-id", default=None)
+    parser.add_argument("--through", default="all")
+    parser.add_argument("--intensity", type=float, default=None)
+    parser.add_argument("--experimental-replay", action="store_true", help="Réindexation de rejeu isolée, jamais approuvée en production")
     parser.add_argument("--check", action="store_true", help="Vérifier sans lancer de campagne")
     parser.add_argument("--diagnostic", action="store_true",
                         help="Autorise un essai dégradé si le seuil retrieval est nul")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.seed is not None and args.seed < 0:
         parser.error("--seed doit être positif ou nul")
     if not 1 <= args.n_queries <= 1000:
@@ -163,6 +171,22 @@ def main():
     from src.config import get_settings
     settings = get_settings()
     scenarios = load_scenarios(ROOT / "configs" / "scenarios.yaml")
+    if args.through != "all":
+        codes = [s["code"] for s in scenarios]
+        if args.through not in codes:
+            parser.error("Unknown scenario")
+        scenarios = scenarios[:codes.index(args.through)+1]
+    if args.intensity is not None:
+        if not 0 <= args.intensity <= 1:
+            parser.error("--intensity must be 0–1")
+        source = scenarios[-1].get("replay_of", scenarios[-1]["code"])
+        scenarios = [dict(s, intensity=args.intensity) if s["code"]==source or s.get("replay_of")==source else s for s in scenarios]
+    if args.split:
+        scenarios = [dict(s, split=args.split) for s in scenarios]
+    if args.bitext_fraction is not None:
+        if not 0 <= args.bitext_fraction <= 1:
+            parser.error("--bitext-fraction must be 0–1")
+        scenarios = [dict(s, bitext_fraction=args.bitext_fraction) for s in scenarios]
     errors = check_inputs(settings, scenarios, diagnostic=args.diagnostic)
     if args.diagnostic and settings.retrieval_threshold is None:
         print("Attention : seuil retrieval non calibré. Le guard refusera les sources. "
@@ -183,11 +207,14 @@ def main():
     from src.tracking.experiment_tracker import ExperimentTracker
 
     seed = scenarios[0]["seed"] if args.seed is None else args.seed
-    campaign_id = "CAMP-" + uuid4().hex
+    campaign_id = args.campaign_id or "CAMP-" + uuid4().hex
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,79}", campaign_id):
+        parser.error("Invalid campaign id")
     reports = Path(settings.storage_dir) / "reports"
     root = reports / campaign_id
     # Aucun téléchargement implicite du modèle.
-    embedder = EmbeddingService(settings, local_files_only=True)
+    from src.simulation.embedding_cache import CachedEmbedder
+    embedder = CachedEmbedder(EmbeddingService(settings, local_files_only=True))
     root.mkdir(parents=True, exist_ok=False)
     runtime = root / "runtime"
     manager = _isolated_manager(settings, embedder, runtime)
@@ -197,7 +224,8 @@ def main():
     options = dict(campaign_id=campaign_id, n_queries=args.n_queries,
                    data_dir=str(settings.data_dir), report_dir=str(reports),
                    lock_dir=str(settings.storage_dir), thresholds=thresholds,
-                   diagnostic=args.diagnostic, retrieval_threshold=settings.retrieval_threshold)
+                   diagnostic=args.diagnostic, retrieval_threshold=settings.retrieval_threshold,
+                   experimental_replay=args.experimental_replay)
     campaign = run_campaign([dict(s, **options) for s in scenarios], rag=rag,
                             repository=repository, tracker=ExperimentTracker(settings),
                             embedder=embedder, index_manager=manager, seed=seed, mode=args.mode)
