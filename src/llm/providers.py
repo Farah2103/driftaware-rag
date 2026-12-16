@@ -104,12 +104,12 @@ class HTTPProvider(BaseLLMProvider):
 
 
 def providers_from_settings(settings, *, transport=None):
-    """Instantiate adapters only from existing configured settings; no network call."""
-    return [
-        HTTPProvider("ollama", settings.ollama_model, base_url=settings.ollama_base_url, transport=transport),
-        HTTPProvider("llama_cpp", settings.llama_cpp_model, base_url=settings.llama_cpp_base_url, transport=transport),
-        HTTPProvider("gemini", settings.gemini_model, base_url="https://generativelanguage.googleapis.com",
-                     api_key=settings.gemini_api_key, transport=transport),
-        HTTPProvider("mistral", settings.mistral_model, base_url="https://api.mistral.ai",
-                     api_key=settings.mistral_api_key, transport=transport),
-    ]
+    """Instantiate only adapters with a configured model; never contact the network."""
+    configs = (
+        ("ollama", settings.ollama_model, settings.ollama_base_url, None),
+        ("llama_cpp", settings.llama_cpp_model, settings.llama_cpp_base_url, None),
+        ("gemini", settings.gemini_model, "https://generativelanguage.googleapis.com", settings.gemini_api_key),
+        ("mistral", settings.mistral_model, "https://api.mistral.ai", settings.mistral_api_key),
+    )
+    return [HTTPProvider(name, model, base_url=url, api_key=key, transport=transport)
+            for name, model, url, key in configs if isinstance(model, str) and model.strip()]
