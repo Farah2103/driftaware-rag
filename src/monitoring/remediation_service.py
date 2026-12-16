@@ -17,9 +17,11 @@ class RemediationService:
     One process must own index publication. Quality approval and calibration
     references are server settings, never values accepted from an API caller.
     """
-    def __init__(self, manager, repository):
+    def __init__(self, manager, repository, *, policy=None, calibration_runs=None):
         self.manager = manager
         self.repository = repository
+        self.policy = policy
+        self.calibration_runs = calibration_runs
 
     def versions(self):
         with self.manager.remediation_lock:
@@ -48,7 +50,7 @@ class RemediationService:
                         week=week if week is not None else plan["week"])
             return self._execute(plan, old)
 
-    def reindex(self, version):
+    def reindex(self, version, *, campaign_id=None, week=None):
         """Manual request for the currently official snapshot."""
         with self.manager.remediation_lock:
             if version != self.manager.official_version:
@@ -58,7 +60,7 @@ class RemediationService:
                     "reason": "manual_reindex", "alert_codes": [],
                     "official_corpus_version": version,
                     "deployed_corpus_version": old["corpus_version"],
-                    "old_index_version": old["index_version"], "campaign_id": None, "week": None}
+                    "old_index_version": old["index_version"], "campaign_id": campaign_id, "week": week}
             return self._execute(plan, old)
 
     def _execute(self, plan, old):
@@ -95,7 +97,8 @@ class RemediationService:
             if new_manifest != candidate or old_manifest["corpus_version"] != old["corpus_version"]:
                 raise ValueError("Index manifest changed")
             calibration = None
-            name = os.environ.get("REMEDIATION_CALIBRATION_RUN")
+            name = (self.calibration_runs.get(version) if self.calibration_runs is not None
+                    else os.environ.get("REMEDIATION_CALIBRATION_RUN"))
             if name:
                 if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,79}", name):
                     raise ValueError("Invalid calibration report name")
@@ -151,7 +154,8 @@ class RemediationService:
                 tags={"corpus_version": version, "index_version": old["index_version"],
                       "candidate_index_version": result.get("candidate_index_version") or "none",
                       "campaign_id": plan.get("campaign_id") or "manual",
-                      "week": plan.get("week") or "none"})
+                      "week": plan.get("week") or "none",
+                      "policy": self.policy or "manual"})
         except Exception:
             log.warning("Remediation tracking unavailable")
         try:
